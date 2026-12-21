@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA MEN | Modern Streetwear & Drop-Shoulder Apparel — Chattogram</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Syne for bold streetwear headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for crisp UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                    },
+                    colors: {
+                        aura: {
+                            black: '#0A0A0A',
+                            dark: '#121212',
+                            card: '#18181A',
+                            border: '#27272A',
+                            gold: '#D4AF37',
+                            goldHover: '#B5952F',
+                            muted: '#A1A1AA'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar for dark minimalist aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        /* Subtle glassmorphism utility */
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Toast animation */
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translate(-50%, 20px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+        .toast-enter {
+            animation: slideUpFade 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-aura-black text-white font-sans antialiased selection:bg-aura-gold selection:text-black overflow-x-hidden">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-aura-border/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 text-aura-muted hover:text-white transition-colors rounded-lg" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-2 group">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-aura-gold to-yellow-600 flex items-center justify-center text-black font-display font-extrabold text-lg shadow-lg shadow-aura-gold/20 group-hover:scale-105 transition-transform">
+                        A
+                    </div>
+                    <span class="font-display font-bold text-xl sm:text-2xl tracking-widest uppercase">
+                        Aura <span class="text-aura-gold">Men</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium text-white hover:text-aura-gold transition-colors tracking-wide uppercase">Home</a>
+                    <a href="#shop" class="text-sm font-medium text-aura-muted hover:text-aura-gold transition-colors tracking-wide uppercase">Shop</a>
+                    <a href="#collections" class="text-sm font-medium text-aura-muted hover:text-aura-gold transition-colors tracking-wide uppercase">Collections</a>
+                    <a href="#about" class="text-sm font-medium text-aura-muted hover:text-aura-gold transition-colors tracking-wide uppercase">About</a>
+                    <a href="#contact" class="text-sm font-medium text-aura-muted hover:text-aura-gold transition-colors tracking-wide uppercase">Contact</a>
+                </nav>
+
+                <!-- Shopping Cart Trigger -->
+                <button id="openCartBtn" class="relative p-2.5 text-white hover:text-aura-gold bg-aura-card hover:bg-aura-border/80 border border-aura-border rounded-xl transition-all duration-200 flex items-center gap-2 group">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    <span class="hidden sm:inline text-xs font-semibold uppercase tracking-wider">Cart</span>
+                    <span id="cartBadge" class="absolute -top-2 -right-2 bg-aura-gold text-black text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md transition-transform group-hover:scale-110">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-aura-dark border-b border-aura-border px-4 pt-2 pb-4 space-y-2">
+            <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-white hover:bg-aura-card hover:text-aura-gold uppercase tracking-wider">Home</a>
+            <a href="#shop" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-aura-muted hover:bg-aura-card hover:text-aura-gold uppercase tracking-wider">Shop</a>
+            <a href="#collections" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-aura-muted hover:bg-aura-card hover:text-aura-gold uppercase tracking-wider">Collections</a>
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-aura-muted hover:bg-aura-card hover:text-aura-gold uppercase tracking-wider">About</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-aura-muted hover:bg-aura-card hover:text-aura-gold uppercase tracking-wider">Contact</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-40 lg:pb-32 overflow-hidden">
+        <!-- Ambient Background Glow -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-aura-gold/10 rounded-full blur-[120px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-aura-card border border-aura-border text-aura-gold text-xs font-semibold uppercase tracking-widest mb-6">
+                        <span class="w-2 h-2 rounded-full bg-aura-gold animate-pulse"></span>
+                        New Drop — Chattogram, BD
+                    </div>
+                    
+                    <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl leading-tight tracking-tight mb-6">
+                        ELEVATE YOUR <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-neutral-200 to-aura-gold">STREET AURA.</span>
+                    </h1>
+                    
+                    <p class="text-aura-muted text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Heavyweight 240+ GSM drop-shoulder t-shirts and high-definition DTF printed streetwear crafted for modern silhouettes. Designed in Chattogram, built for everyday presence.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#shop" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-aura-gold hover:bg-aura-goldHover text-black font-bold text-sm uppercase tracking-widest transition-all duration-200 shadow-lg shadow-aura-gold/20 flex items-center justify-center gap-2">
+                            Shop Collection
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#about" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-aura-card hover:bg-aura-border border border-aura-border text-white font-semibold text-sm uppercase tracking-widest transition-all duration-200 flex items-center justify-center">
+                            Our Craft
+                        </a>
+                    </div>
+
+                    <!-- Mini Brand Highlights -->
+                    <div class="mt-10 pt-8 border-t border-aura-border/60 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display font-bold text-xl sm:text-2xl text-white">240 GSM</p>
+                            <p class="text-xs text-aura-muted uppercase tracking-wider mt-1">Combed Cotton</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-xl sm:text-2xl text-white">HD DTF</p>
+                            <p class="text-xs text-aura-muted uppercase tracking-wider mt-1">Wash-Proof Prints</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-xl sm:text-2xl text-white">All BD</p>
+                            <p class="text-xs text-aura-muted uppercase tracking-wider mt-1">Fast Delivery</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="rounded-3xl overflow-hidden border border-aura-border bg-aura-card shadow-2xl relative group">
+                            <img src="https://placehold.co/600x750/18181A/D4AF37?text=AURA+MEN%0ADROP-SHOULDER+01" 
+                                 alt="Aura Men Signature Drop-Shoulder T-Shirt" 
+                                 class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                                 onerror="this.src='https://placehold.co/600x750/121212/FFFFFF?text=AURA+MEN'">
+                            
+                            <!-- Floating Badge Overlay -->
+                            <div class="absolute bottom-5 left-5 right-5 bg-aura-black/80 backdrop-blur-md border border-aura-border rounded-2xl p-4 flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-aura-gold font-semibold uppercase tracking-widest">Signature Series</p>
+                                    <p class="font-display font-bold text-white text-lg">Obsidian Drop-Shoulder</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-bold text-white text-lg">৳ 790</p>
+                                    <p class="text-[10px] text-aura-muted uppercase">In Stock</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== COLLECTIONS BANNER ==================== -->
+    <section id="collections" class="py-12 border-y border-aura-border bg-aura-dark/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <button onclick="filterFromBanner('Drop-Shoulder')" class="text-left group relative overflow-hidden rounded-2xl bg-aura-card border border-aura-border p-6 hover:border-aura-gold/60 transition-all duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-semibold uppercase tracking-widest text-aura-gold">01 / Fit</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-aura-muted group-hover:text-aura-gold transition-colors"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-1">Drop-Shoulder</h3>
+                    <p class="text-sm text-aura-muted">Oversized boxy silhouettes crafted for effortless drape.</p>
+                </button>
+
+                <button onclick="filterFromBanner('DTF Print')" class="text-left group relative overflow-hidden rounded-2xl bg-aura-card border border-aura-border p-6 hover:border-aura-gold/60 transition-all duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-semibold uppercase tracking-widest text-aura-gold">02 / Graphic</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-aura-muted group-hover:text-aura-gold transition-colors"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-1">DTF Print Series</h3>
+                    <p class="text-sm text-aura-muted">Vibrant, crack-resistant Direct-to-Film artwork.</p>
+                </button>
+
+                <button onclick="filterFromBanner('Essentials')" class="text-left group relative overflow-hidden rounded-2xl bg-aura-card border border-aura-border p-6 hover:border-aura-gold/60 transition-all duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-semibold uppercase tracking-widest text-aura-gold">03 / Daily</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-aura-muted group-hover:text-aura-gold transition-colors"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-1">Core Essentials</h3>
+                    <p class="text-sm text-aura-muted">Minimalist solid tees with premium ribbed collars.</p>
+                </button>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURED PRODUCTS / SHOP GRID ==================== -->
+    <section id="shop" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header & Category Filter -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <p class="text-aura-gold text-xs font-bold uppercase tracking-widest mb-2">Shop Apparel</p>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Latest Releases</h2>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="filterContainer" class="flex flex-wrap gap-2">
+                    <button data-category="All" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-aura-gold text-black transition-all">
+                        All
+                    </button>
+                    <button data-category="Drop-Shoulder" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-aura-card text-aura-muted border border-aura-border hover:text-white transition-all">
+                        Drop-Shoulder
+                    </button>
+                    <button data-category="DTF Print" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-aura-card text-aura-muted border border-aura-border hover:text-white transition-all">
+                        DTF Print
+                    </button>
+                    <button data-category="Essentials" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-aura-card text-aura-muted border border-aura-border hover:text-white transition-all">
+                        Essentials
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Product Grid -->
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Products injected via JavaScript -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT AURA MEN ==================== -->
+    <section id="about" class="py-16 sm:py-24 bg-aura-dark border-t border-aura-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <div>
+                    <p class="text-aura-gold text-xs font-bold uppercase tracking-widest mb-2">About Aura Men</p>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-6">
+                        Born in Chattogram. <br>Crafted Without Compromise.
+                    </h2>
+                    <p class="text-aura-muted leading-relaxed mb-6">
+                        Aura Men (<span class="text-white font-medium">aura-men.net</span>) was created with a single vision: to bring international streetwear quality directly to Bangladesh without inflated luxury markups. Every drop-shoulder t-shirt is cut from heavyweight 100% combed cotton, pre-shrunk for consistency, and finished with high-density ribbed necklines.
+                    </p>
+                    <p class="text-aura-muted leading-relaxed mb-8">
+                        Our signature <strong class="text-white">DTF (Direct-to-Film) printing</strong> process ensures ultra-sharp detail, vibrant contrast, and zero cracking wash after wash.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-aura-card border border-aura-border">
+                            <i class="fa-solid fa-layer-group text-aura-gold text-xl mb-2"></i>
+                            <h4 class="font-bold text-white text-sm mb-1">Premium Heavyweight Fabric</h4>
+                            <p class="text-xs text-aura-muted">240–260 GSM breathable cotton engineered for BD weather.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-aura-card border border-aura-border">
+                            <i class="fa-solid fa-wand-magic-sparkles text-aura-gold text-xl mb-2"></i>
+                            <h4 class="font-bold text-white text-sm mb-1">Precision DTF Artwork</h4>
+                            <p class="text-xs text-aura-muted">Crisp matte-finish prints that feel soft and last long.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Feature Grid -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <img src="https://placehold.co/400x500/18181A/FFFFFF?text=240+GSM%0AFABRIC" alt="Heavyweight Cotton" class="w-full h-auto rounded-2xl border border-aura-border object-cover">
+                        <img src="https://placehold.co/400x300/121212/D4AF37?text=MODERN+FIT" alt="Modern Boxy Fit" class="w-full h-auto rounded-2xl border border-aura-border object-cover">
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <img src="https://placehold.co/400x300/121212/D4AF37?text=HD+DTF+PRINT" alt="DTF Print Detail" class="w-full h-auto rounded-2xl border border-aura-border object-cover">
+                        <img src="https://placehold.co/400x500/18181A/FFFFFF?text=AURA+MEN%0ACHATTOGRAM" alt="Aura Men Studio" class="w-full h-auto rounded-2xl border border-aura-border object-cover">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="contact" class="bg-aura-black border-t border-aura-border pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                
+                <!-- Brand Col -->
+                <div class="lg:col-span-2">
+                    <a href="#home" class="inline-flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-aura-gold flex items-center justify-center text-black font-display font-extrabold text-lg">A</div>
+                        <span class="font-display font-bold text-2xl tracking-widest uppercase">Aura <span class="text-aura-gold">Men</span></span>
+                    </a>
+                    <p class="text-aura-muted text-sm max-w-sm leading-relaxed mb-6">
+                        Modern men's streetwear specializing in drop-shoulder t-shirts and DTF printed apparel. Based in Chattogram, delivering nationwide across Bangladesh.
+                    </p>
+                    <a href="https://wa.me/8801700000000?text=Hi%20Aura%20Men!%20I%20would%20like%20to%20inquire%20about%20your%20latest%20collection." target="_blank" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white text-sm font-semibold transition-colors">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        Chat on WhatsApp Business
+                    </a>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-4">Navigation</h4>
+                    <ul class="space-y-2.5 text-sm text-aura-muted">
+                        <li><a href="#home" class="hover:text-aura-gold transition-colors">Home</a></li>
+                        <li><a href="#shop" class="hover:text-aura-gold transition-colors">Shop Collection</a></li>
+                        <li><a href="#collections" class="hover:text-aura-gold transition-colors">Drop-Shoulder Series</a></li>
+                        <li><a href="#about" class="hover:text-aura-gold transition-colors">About Aura Men</a></li>
+                    </ul>
+                </div>
+
+                <!-- Location & Socials -->
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-4">Connect</h4>
+                    <p class="text-sm text-aura-muted mb-2 flex items-start gap-2">
+                        <i class="fa-solid fa-location-dot text-aura-gold mt-1"></i>
+                        <span>Chattogram, Bangladesh<br><span class="text-xs">Home delivery available nationwide</span></span>
+                    </p>
+                    <p class="text-sm text-aura-muted mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-globe text-aura-gold"></i>
+                        <span>aura-men.net</span>
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-aura-card border border-aura-border flex items-center justify-center text-aura-muted hover:text-aura-gold hover:border-aura-gold transition-colors">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-aura-card border border-aura-border flex items-center justify-center text-aura-muted hover:text-aura-gold hover:border-aura-gold transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" aria-label="TikTok" class="w-10 h-10 rounded-xl bg-aura-card border border-aura-border flex items-center justify-center text-aura-muted hover:text-aura-gold hover:border-aura-gold transition-colors">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 border-t border-aura-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-aura-muted">
+                <p>&copy; <span id="currentYear">2026</span> Aura Men (<span class="text-white">aura-men.net</span>). All rights reserved.</p>
+                <p>Cash on Delivery available inside Chattogram & All Bangladesh.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SLIDE-OVER SHOPPING CART DRAWER ==================== -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden transition-opacity duration-300 opacity-0"></div>
+    
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-aura-dark border-l border-aura-border z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        
+        <!-- Drawer Header -->
+        <div class="p-5 border-b border-aura-border flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping text-aura-gold"></i>
+                <h3 class="font-display font-bold text-lg uppercase tracking-wider">Your Cart</h3>
+                <span id="drawerCount" class="text-xs bg-aura-card border border-aura-border px-2 py-0.5 rounded-full text-aura-muted">0</span>
+            </div>
+            <button id="closeCartBtn" class="p-2 text-aura-muted hover:text-white rounded-lg transition-colors" aria-label="Close Cart">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Empty state rendered by JS -->
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="p-5 border-t border-aura-border bg-aura-black/60 space-y-4">
+            <div class="space-y-2 text-sm">
+                <div class="flex justify-between text-aura-muted">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal" class="text-white font-semibold">৳ 0</span>
+                </div>
+                <div class="flex justify-between text-aura-muted text-xs">
+                    <span>Delivery Fee</span>
+                    <span class="text-aura-gold">৳ 60 (Ctg) / ৳ 120 (All BD)</span>
+                </div>
+            </div>
+
+            <button id="whatsappCheckoutBtn" class="w-full py-3.5 px-4 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-green-900/30 disabled:opacity-50 disabled:cursor-not-allowed">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                Order via WhatsApp
+            </button>
+
+            <p class="text-[11px] text-center text-aura-muted">
+                You'll confirm your delivery address directly on WhatsApp. Cash on Delivery supported.
+            </p>
+        </div>
+    </aside>
+
+    <!-- ==================== ORDER CONFIRMATION MODAL ==================== -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-aura-card border border-aura-border rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl">
+            <div class="w-14 h-14 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center mx-auto mb-4 text-2xl border border-green-500/30">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white mb-2">Ready to Confirm!</h3>
+            <p class="text-sm text-aura-muted mb-6">
+                Your order summary has been prepared for WhatsApp. Click below if WhatsApp didn't open automatically.
+            </p>
+            <div id="orderSummaryPreview" class="text-left bg-aura-black border border-aura-border rounded-xl p-4 text-xs text-aura-muted mb-6 max-h-40 overflow-y-auto whitespace-pre-line font-mono"></div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a id="modalWhatsappLink" href="#" target="_blank" class="flex-1 py-3 px-4 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp"></i> Open WhatsApp
+                </a>
+                <button id="closeModalBtn" class="flex-1 py-3 px-4 rounded-xl bg-aura-border hover:bg-neutral-700 text-white font-semibold text-xs uppercase tracking-wider transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-aura-card border border-aura-gold/60 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium">
+        <i class="fa-solid fa-circle-check text-aura-gold"></i>
+        <span id="toastMessage">Added to cart</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Product Catalog Data
+        const products = [
+            {
+                id: 1,
+                name: "Obsidian Shadow Drop-Shoulder",
+                category: "Drop-Shoulder",
+                price: 790,
+                gsm: "240 GSM",
+                colors: [
+                    { name: "Jet Black", hex: "#111111", imgText: "OBSIDIAN+BLACK" },
+                    { name: "Charcoal", hex: "#374151", imgText: "OBSIDIAN+CHARCOAL" },
+                    { name: "Bone White", hex: "#E5E7EB", imgText: "OBSIDIAN+WHITE" }
+                ],
+                tag: "Bestseller"
+            },
+            {
+                id: 2,
+                name: "Kuro Samurai DTF Tee",
+                category: "DTF Print",
+                price: 890,
+                gsm: "250 GSM",
+                colors: [
+                    { name: "Midnight Black", hex: "#0A0A0A", imgText: "KURO+SAMURAI+DTF" },
+                    { name: "Olive Drab", hex: "#3F4A3C", imgText: "KURO+OLIVE+DTF" }
+                ],
+                tag: "New Drop"
+            },
+            {
+                id: 3,
+                name: "Aura Minimalist Core Tee",
+                category: "Essentials",
+                price: 590,
+                gsm: "220 GSM",
+                colors: [
+                    { name: "Washed Black", hex: "#1F2937", imgText: "CORE+BLACK" },
+                    { name: "Sand Gold", hex: "#C2B280", imgText: "CORE+SAND" },
+                    { name: "Off White", hex: "#F3F4F6", imgText: "CORE+WHITE" }
+                ],
+                tag: "Essential"
+            },
+            {
+                id: 4,
+                name: "Neo Tokyo Backprint DTF",
+                category: "DTF Print",
+                price: 920,
+                gsm: "250 GSM",
+                colors: [
+                    { name: "Obsidian", hex: "#111111", imgText: "NEO+TOKYO+DTF" },
+                    { name: "Slate Grey", hex: "#4B5563", imgText: "NEO+TOKYO+GREY" }
+                ],
+                tag: "Limited"
+            },
+            {
+                id: 5,
+                name: "Heavyweight Boxy Drop Tee",
+                category: "Drop-Shoulder",
+                price: 820,
+                gsm: "260 GSM",
+                colors: [
+                    { name: "Void Black", hex: "#09090B", imgText: "HEAVY+BOXY+BLACK" },
+                    { name: "Mocha", hex: "#5C4033", imgText: "HEAVY+BOXY+MOCHA" }
+                ],
+                tag: "260 GSM"
+            },
+            {
+                id: 6,
+                name: "Gold Crest Signature Tee",
+                category: "Essentials",
+                price: 650,
+                gsm: "220 GSM",
+                colors: [
+                    { name: "Jet Black", hex: "#0A0A0A", imgText: "GOLD+CREST+TEE" },
+                    { name: "Pure White", hex: "#FFFFFF", imgText: "GOLD+CREST+WHITE" }
+                ],
+                tag: "Classic"
+            }
+        ];
+
+        const sizes = ["M", "L", "XL", "XXL"];
+        let selectedCategory = "All";
+        let cart = [];
+
+        // Track selected color & size per product card
+        const productSelections = {};
+        products.forEach(p => {
+            productSelections[p.id] = {
+                colorIndex: 0,
+                size: "L"
+            };
+        });
+
+        // DOM Elements
+        const productGrid = document.getElementById("productGrid");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const cartDrawer = document.getElementById("cartDrawer");
+        const cartOverlay = document.getElementById("cartOverlay");
+        const openCartBtn = document.getElementById("openCartBtn");
+        const closeCartBtn = document.getElementById("closeCartBtn");
+        const cartItemsContainer = document.getElementById("cartItems");
+        const cartBadge = document.getElementById("cartBadge");
+        const drawerCount = document.getElementById("drawerCount");
+        const cartSubtotalEl = document.getElementById("cartSubtotal");
+        const whatsappCheckoutBtn = document.getElementById("whatsappCheckoutBtn");
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toastMessage");
+        const orderModal = document.getElementById("orderModal");
+        const closeModalBtn = document.getElementById("closeModalBtn");
+        const orderSummaryPreview = document.getElementById("orderSummaryPreview");
+        const modalWhatsappLink = document.getElementById("modalWhatsappLink");
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        // Render Product Cards
+        function renderProducts() {
+            const filtered = selectedCategory === "All"
+                ? products
+                : products.filter(p => p.category === selectedCategory);
+
+            productGrid.innerHTML = filtered.map(product => {
+                const sel = productSelections[product.id];
+                const activeColor = product.colors[sel.colorIndex];
+                const bgHex = activeColor.hex.replace('#', '');
+                const textHex = (bgHex.toUpperCase() === 'FFFFFF' || bgHex.toUpperCase() === 'F3F4F6' || bgHex.toUpperCase() === 'E5E7EB') ? '111111' : 'D4AF37';
+                const imgUrl = `https://placehold.co/500x580/${bgHex}/${textHex}?text=${activeColor.imgText}`;
+
+                return `
+                    <article class="bg-aura-card border border-aura-border rounded-2xl overflow-hidden flex flex-col hover:border-aura-gold/50 transition-all duration-300 group">
+                        <!-- Product Image Mockup -->
+                        <div class="relative overflow-hidden bg-aura-dark aspect-[5/5.2]">
+                            <img src="${imgUrl}" alt="${product.name} in ${activeColor.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-aura-black/80 backdrop-blur-md border border-aura-border text-[10px] font-bold uppercase tracking-widest text-aura-gold">
+                                ${product.tag}
+                            </span>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-aura-black/80 backdrop-blur-md text-[10px] font-medium text-white">
+                                ${product.gsm}
+                            </span>
+                        </div>
+
+                        <!-- Product Details -->
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-start justify-between gap-2 mb-1">
+                                <span class="text-[11px] text-aura-muted uppercase tracking-wider">${product.category}</span>
+                                <span class="font-display font-bold text-lg text-white">৳ ${product.price}</span>
+                            </div>
+                            <h3 class="font-semibold text-base text-white mb-4 leading-snug">${product.name}</h3>
+
+                            <!-- Color Swatches -->
+                            <div class="mb-4">
+                                <p class="text-[11px] text-aura-muted mb-2">Color: <span class="text-white">${activeColor.name}</span></p>
+                                <div class="flex items-center gap-2">
+                                    ${product.colors.map((c, idx) => `
+                                        <button onclick="selectColor(${product.id}, ${idx})" 
+                                                title="${c.name}"
+                                                class="w-6 h-6 rounded-full border-2 transition-transform hover:scale-110 ${sel.colorIndex === idx ? 'border-aura-gold scale-110' : 'border-neutral-600'}"
+                                                style="background-color: ${c.hex};">
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Size Selector -->
+                            <div class="mb-5">
+                                <p class="text-[11px] text-aura-muted mb-2">Size:</p>
+                                <div class="grid grid-cols-4 gap-1.5">
+                                    ${sizes.map(sz => `
+                                        <button onclick="selectSize(${product.id}, '${sz}')" 
+                                                class="py-1.5 rounded-lg text-xs font-semibold border transition-all ${sel.size === sz ? 'bg-white text-black border-white' : 'bg-aura-dark text-aura-muted border-aura-border hover:text-white'}">
+                                            ${sz}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Add to Cart Button -->
+                            <button onclick="addToCart(${product.id})" 
+                                    class="mt-auto w-full py-3 rounded-xl bg-aura-gold hover:bg-aura-goldHover text-black font-bold text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2 active:scale-[0.98]">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // Update Color Selection
+        window.selectColor = function(productId, colorIndex) {
+            productSelections[productId].colorIndex = colorIndex;
+            renderProducts();
+        };
+
+        // Update Size Selection
+        window.selectSize = function(productId, size) {
+            productSelections[productId].size = size;
+            renderProducts();
+        };
+
+        // Filter from Collection Banner
+        window.filterFromBanner = function(category) {
+            selectedCategory = category;
+            updateFilterButtons();
+            renderProducts();
+            document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+        };
+
+        function updateFilterButtons() {
+            filterBtns.forEach(btn => {
+                if (btn.dataset.category === selectedCategory) {
+                    btn.className = "filter-btn active px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-aura-gold text-black transition-all";
+                } else {
+                    btn.className = "filter-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-aura-card text-aura-muted border border-aura-border hover:text-white transition-all";
+                }
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                selectedCategory = btn.dataset.category;
+                updateFilterButtons();
+                renderProducts();
+            });
+        });
+
+        // Add to Cart Logic
+        window.addToCart = function(productId) {
+            const product = products.find(p => p.id === productId);
+            const sel = productSelections[productId];
+            const color = product.colors[sel.colorIndex];
+            const size = sel.size;
+
+            const existingItem = cart.find(item =>
+                item.id === product.id && item.colorName === color.name && item.size === size
+            );
+
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    colorName: color.name,
+                    colorHex: color.hex,
+                    size: size,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`Added ${product.name} (${size}) to cart`);
+        };
+
+        // Update Quantity
+        window.updateQty = function(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        };
+
+        // Remove Item
+        window.removeItem = function(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        };
+
+        // Render Cart UI
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            cartBadge.textContent = totalItems;
+            drawerCount.textContent = totalItems;
+            cartSubtotalEl.textContent = `৳ ${subtotal.toLocaleString()}`;
+
+            whatsappCheckoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-aura-card border border-aura-border flex items-center justify-center text-aura-muted mb-4 text-2xl">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <p class="font-display font-bold text-white text-lg mb-1">Your cart is empty</p>
+                        <p class="text-xs text-aura-muted max-w-[200px]">Add your favorite drop-shoulder tees to get started.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cartItemsContainer.innerHTML = cart.map((item, idx) => `
+                <div class="p-3.5 rounded-2xl bg-aura-card border border-aura-border flex items-center gap-3.5">
+                    <div class="w-14 h-16 rounded-xl border border-aura-border flex-shrink-0 flex items-center justify-center text-[10px] font-bold text-aura-gold" style="background-color: ${item.colorHex};">
+                        ${item.size}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-sm font-semibold text-white truncate">${item.name}</h4>
+                        <p class="text-xs text-aura-muted">${item.colorName} • Size ${item.size}</p>
+                        <p class="text-sm font-bold text-aura-gold mt-1">৳ ${(item.price * item.qty).toLocaleString()}</p>
+                    </div>
+                    <div class="flex flex-col items-end gap-2">
+                        <button onclick="removeItem(${idx})" class="text-aura-muted hover:text-red-400 text-xs transition-colors" aria-label="Remove item">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                        <div class="flex items-center bg-aura-black border border-aura-border rounded-lg">
+                            <button onclick="updateQty(${idx}, -1)" class="w-6 h-6 text-xs text-white hover:text-aura-gold">-</button>
+                            <span class="w-6 text-center text-xs font-semibold">${item.qty}</span>
+                            <button onclick="updateQty(${idx}, 1)" class="w-6 h-6 text-xs text-white hover:text-aura-gold">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // Open / Close Cart Drawer
+        function openCart() {
+            cartOverlay.classList.remove("hidden");
+            setTimeout(() => {
+                cartOverlay.classList.remove("opacity-0");
+                cartDrawer.classList.remove("translate-x-full");
+            }, 10);
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeCart() {
+            cartOverlay.classList.add("opacity-0");
+            cartDrawer.classList.add("translate-x-full");
+            setTimeout(() => {
+                cartOverlay.classList.add("hidden");
+            }, 300);
+            document.body.style.overflow = "";
+        }
+
+        openCartBtn.addEventListener("click", openCart);
+        closeCartBtn.addEventListener("click", closeCart);
+        cartOverlay.addEventListener("click", closeCart);
+
+        // WhatsApp Checkout Logic
+        whatsappCheckoutBtn.addEventListener("click", () => {
+            if (cart.length === 0) return;
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            let message = `Hello Aura Men! I would like to place an order from aura-men.net:\n\n`;
+            cart.forEach((item, i) => {
+                message += `${i + 1}. ${item.name}\n   Color: ${item.colorName} | Size: ${item.size} | Qty: ${item.qty} | Price: ৳${item.price * item.qty}\n`;
+            });
+            message += `\nSubtotal: ৳${subtotal.toLocaleString()}`;
+            message += `\nDelivery: Please confirm fee (৳60 Ctg / ৳120 Outside Ctg)`;
+            message += `\n\nMy Name: \nPhone: \nFull Address: `;
+
+            const waNumber = "8801700000000"; // Replace with official WhatsApp Business number
+            const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+
+            // Show confirmation modal with preview
+            orderSummaryPreview.textContent = message;
+            modalWhatsappLink.href = waUrl;
+            closeCart();
+            orderModal.classList.remove("hidden");
+            orderModal.classList.add("flex");
+        });
+
+        closeModalBtn.addEventListener("click", () => {
+            orderModal.classList.add("hidden");
+            orderModal.classList.remove("flex");
+        });
+
+        // Toast Helper
+        let toastTimeout;
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.remove("hidden");
+            toast.classList.add("toast-enter");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("toast-enter");
+            }, 2500);
+        }
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+        document.querySelectorAll(".mobile-link").forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.add("hidden");
+            });
+        });
+
+        // Initialize Page
+        document.getElementById("currentYear").textContent = new Date().getFullYear();
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
